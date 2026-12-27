@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARABIAN EXPRESS | أريبيان إكسبريس للنقل البري والشحن الجوي</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #10192d;
+      --surface-2: #17233d;
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --blue: #3b82f6;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(245, 158, 11, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.14) 0%, transparent 45%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 13, 25, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 5%;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-box {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      display: grid; place-items: center; font-size: 24px; color: #070d19; font-weight: 900;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+    }
+    .brand-title h1 { font-size: 20px; font-weight: 900; letter-spacing: 0.5px; color: #fff; }
+    .brand-title span { font-size: 12px; color: var(--gold-light); font-weight: 700; display: block; }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      padding: 10px 18px; border-radius: 12px; font-family: inherit; font-weight: 800;
+      cursor: pointer; border: 1px solid transparent; transition: 0.2s; font-size: 14px;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #d97706); color: #070d19; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35); }
+    .btn-outline { background: var(--surface-2); color: #fff; border-color: var(--border); }
+    .container { max-width: 1150px; margin: 0 auto; padding: 28px 5%; }
+    .hero {
+      background: linear-gradient(145deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: 24px; padding: 40px 28px; text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block; padding: 6px 16px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.15); border: 1px solid var(--gold);
+      color: var(--gold-light); font-weight: 800; font-size: 13px; margin-bottom: 16px;
+    }
+    .hero h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 900; margin-bottom: 14px; color: #fff; }
+    .hero p { max-width: 720px; margin: 0 auto 24px; color: var(--muted); font-size: 16px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px; margin-top: 28px;
+    }
+    .stat-box {
+      background: rgba(7, 13, 25, 0.6); border: 1px solid rgba(255,255,255,0.08);
+      padding: 16px; border-radius: 16px;
+    }
+    .stat-box strong { display: block; font-size: 24px; color: var(--gold-light); font-weight: 900; }
+    .stat-box span { font-size: 13px; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; margin-bottom: 32px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 26px; box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .card h3 { font-size: 21px; font-weight: 900; margin-bottom: 10px; color: #fff; display: flex; align-items: center; gap: 10px; }
+    .card p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+    .input-group { display: flex; flex-direction: column; gap: 12px; }
+    input, select, textarea {
+      width: 100%; padding: 13px 15px; border-radius: 12px;
+      background: var(--bg); border: 1px solid #2b3b5e; color: #fff;
+      font-family: inherit; font-size: 15px; font-weight: 700;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+    .result-box {
+      margin-top: 16px; padding: 16px; border-radius: 14px;
+      background: rgba(245, 158, 11, 0.1); border: 1px solid var(--gold);
+      display: none; font-size: 14px;
+    }
+    .section-title { font-size: 26px; font-weight: 900; margin-bottom: 18px; text-align: center; color: #fff; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-bottom: 36px; }
+    .service-card {
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px; padding: 24px; transition: 0.25s;
+    }
+    .service-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .service-icon {
+      width: 54px; height: 54px; border-radius: 16px;
+      background: rgba(245, 158, 11, 0.15); color: var(--gold-light);
+      display: grid; place-items: center; font-size: 28px; margin-bottom: 14px;
+    }
+    footer {
+      text-align: center; padding: 28px 5%; border-top: 1px solid var(--border);
+      background: rgba(7, 13, 25, 0.95); color: var(--muted); font-size: 14px;
+    }
+    .dev-badge {
+      display: inline-block; margin-top: 10px; padding: 8px 18px; border-radius: 999px;
+      background: var(--surface-2); border: 1.5px solid var(--gold);
+      color: #fff; font-weight: 800; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo-box">AE</div>
+      <div class="brand-title">
+        <h1>ARABIAN EXPRESS</h1>
+        <span data-i18n="tagline">للنقل البري بالشاحنات والشحن الجوي للبضائع</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-outline" onclick="toggleLang()" id="langBtn">English</button>
+      <a href="#quote" class="btn btn-gold" style="text-decoration:none" data-i18n="quoteBtn">اطلب عرض سعر</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge" data-i18n="heroBadge">🚛 نقل بري ثقيل • ✈️ شحن جوي سريع وآمن</div>
+      <h2 data-i18n="heroTitle">حلول لوجستية متكاملة تربط أعمالك بالعالم بأسرع وقت</h2>
+      <p data-i18n="heroDesc">نقدم في أريبيان إكسبريس أسطول شاحنات حديث للنقل البري بين المدن والدول، مع خدمات شحن جوي فائقة السرعة وتخليص جمركي متكامل لبضائعكم التجارية والشخصية.</p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <a href="#tools" class="btn btn-gold" style="text-decoration:none" data-i18n="trackNow">تتبع شحنتك الآن</a>
+        <a href="#services" class="btn btn-outline" style="text-decoration:none" data-i18n="exploreServices">استكشف خدماتنا</a>
+      </div>
+      <div class="stats">
+        <div class="stat-box"><strong data-i18n="s1Num">+150</strong><span data-i18n="s1Txt">شاحنة نقل حديثة</span></div>
+        <div class="stat-box"><strong data-i18n="s2Num">+45</strong><span data-i18n="s2Txt">وجهة شحن جوي دولية</span></div>
+        <div class="stat-box"><strong data-i18n="s3Num">99.4%</strong><span data-i18n="s3Txt">التزام بمواعيد التسليم</span></div>
+        <div class="stat-box"><strong data-i18n="s4Num">24/7</strong><span data-i18n="s4Txt">متابعة ودعم فني مباشر</span></div>
+      </div>
+    </section>
+
+    <section id="tools" class="grid-2">
+      <div class="card">
+        <h3>📦 <span data-i18n="trackTitle">تتبع الشحنات المباشر</span></h3>
+        <p data-i18n="trackDesc">أدخل رقم بوليصة الشحن لمعرفة موقع شحنتك وحالتها الحالية (مثال: AE-1001).</p>
+        <div class="input-group">
+          <input type="text" id="trackInput" placeholder="AE-1001" />
+          <button class="btn btn-gold" onclick="trackShipment()" data-i18n="trackBtn">تتبع الشحنة</button>
+        </div>
+        <div id="trackResult" class="result-box"></div>
+      </div>
+
+      <div class="card">
+        <h3>🧮 <span data-i18n="calcTitle">حاسبة تكلفة الشحن الفورية</span></h3>
+        <p data-i18n="calcDesc">احسب التكلفة التقديرية والمدة الزمنية لشحنتك البرية أو الجوية فوراً.</p>
+        <div class="input-group">
+          <select id="shipType">
+            <option value="land" data-i18n="optLand">🚛 نقل بري بالشاحنات (1.5$ / كجم)</option>
+            <option value="air" data-i18n="optAir">✈️ شحن جوي سريع (4.8$ / كجم)</option>
+          </select>
+          <input type="number" id="shipWeight" placeholder="أدخل الوزن بالكيلوجرام (مثال: 500)" min="1" />
+          <button class="btn btn-gold" onclick="calcShipping()" data-i18n="calcBtn">احسب التكلفة</button>
+        </div>
+        <div id="calcResult" class="result-box"></div>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title" data-i18n="servicesTitle">خدماتنا اللوجستية المتكاملة</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🚛</div>
+          <h3 data-i18n="srv1T">النقل البري بالشاحنات</h3>
+          <p data-i18n="srv1D">شاحنات تريلا، دينا، وبرادات مجهزة لنقل البضائع الثقيلة والمبردة بأمان تام وتتبع GPS لحظي.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">✈️</div>
+          <h3 data-i18n="srv2T">الشحن الجوي للبضائع</h3>
+          <p data-i18n="srv2D">شحن جوي سريع للبضائع التجارية العاجلة والأدوية والمعدات مع أولوية الحجز على كبرى شركات الطيران.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🛃</div>
+          <h3 data-i18n="srv3T">التخليص الجمركي</h3>
+          <p data-i18n="srv3D">فريق متخصص لإنهاء كافة الإجراءات الجمركية في المنافذ البرية والمطارات بسرعة ودون تأخير.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🏭</div>
+          <h3 data-i18n="srv4T">التخزين والتوزيع</h3>
+          <p data-i18n="srv4D">مستودعات مؤمنة ومجهزة بأحدث أنظمة الجرد لتخزين بضائعكم وتوزيعها للعملاء في الوقت المحدد.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote" class="card">
+      <h3>📩 <span data-i18n="quoteTitle">اطلب عرض سعر لشحنتك</span></h3>
+      <p data-i18n="quoteDesc">اترك تفاصيل شحنتك وسيتواصل معك فريق المبيعات خلال دقائق بأفضل سعر.</p>
+      <div class="grid-2" style="margin-bottom:0">
+        <div class="input-group">
+          <input type="text" id="qName" placeholder="الاسم الكامل / اسم الشركة" />
+          <input type="tel" id="qPhone" placeholder="رقم الهاتف أو الواتساب" />
+        </div>
+        <div class="input-group">
+          <input type="text" id="qRoute" placeholder="من مدينة / دولة ⬅ إلى مدينة / دولة" />
+          <button class="btn btn-gold" onclick="sendQuote()" data-i18n="sendQuoteBtn">إرسال طلب التسعير</button>
+        </div>
+      </div>
+      <div id="quoteResult" class="result-box"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 ARABIAN EXPRESS — جميع الحقوق محفوظة لشركة أريبيان إكسبريس للنقل والشحن</p>
+    <div class="dev-badge">✨ إعداد وتطوير: أمجد البعداني</div>
+  </footer>
+
+  <script>
+    let lang = 'ar';
+    const dict = {
+      ar: {
+        tagline: 'للنقل البري بالشاحنات والشحن الجوي للبضائع',
+        quoteBtn: 'اطلب عرض سعر',
+        heroBadge: '🚛 نقل بري ثقيل • ✈️ شحن جوي سريع وآمن',
+        heroTitle: 'حلول لوجستية متكاملة تربط أعمالك بالعالم بأسرع وقت',
+        heroDesc: 'نقدم في أريبيان إكسبريس أسطول شاحنات حديث للنقل البري بين المدن والدول، مع خدمات شحن جوي فائقة السرعة وتخليص جمركي متكامل لبضائعكم التجارية والشخصية.',
+        trackNow: 'تتبع شحنتك الآن',
+        exploreServices: 'استكشف خدماتنا',
+        s1Num: '+150', s1Txt: 'شاحنة نقل حديثة',
+        s2Num: '+45', s2Txt: 'وجهة شحن جوي دولية',
+        s3Num: '99.4%', s3Txt: 'التزام بمواعيد التسليم',
+        s4Num: '24/7', s4Txt: 'متابعة ودعم فني مباشر',
+        trackTitle: 'تتبع الشحنات المباشر',
+        trackDesc: 'أدخل رقم بوليصة الشحن لمعرفة موقع شحنتك وحالتها الحالية (مثال: AE-1001).',
+        trackBtn: 'تتبع الشحنة',
+        calcTitle: 'حاسبة تكلفة الشحن الفورية',
+        calcDesc: 'احسب التكلفة التقديرية والمدة الزمنية لشحنتك البرية أو الجوية فوراً.',
+        optLand: '🚛 نقل بري بالشاحنات (1.5$ / كجم)',
+        optAir: '✈️ شحن جوي سريع (4.8$ / كجم)',
+        calcBtn: 'احسب التكلفة',
+        servicesTitle: 'خدماتنا اللوجستية المتكاملة',
+        srv1T: 'النقل البري بالشاحنات',
+        srv1D: 'شاحنات تريلا، دينا، وبرادات مجهزة لنقل البضائع الثقيلة والمبردة بأمان تام وتتبع GPS لحظي.',
+        srv2T: 'الشحن الجوي للبضائع',
+        srv2D: 'شحن جوي سريع للبضائع التجارية العاجلة والأدوية والمعدات مع أولوية الحجز على كبرى شركات الطيران.',
+        srv3T: 'التخليص الجمركي',
+        srv3D: 'فريق متخصص لإنهاء كافة الإجراءات الجمركية في المنافذ البرية والمطارات بسرعة ودون تأخير.',
+        srv4T: 'التخزين والتوزيع',
+        srv4D: 'مستودعات مؤمنة ومجهزة بأحدث أنظمة الجرد لتخزين بضائعكم وتوزيعها للعملاء في الوقت المحدد.',
+        quoteTitle: 'اطلب عرض سعر لشحنتك',
+        quoteDesc: 'اترك تفاصيل شحنتك وسيتواصل معك فريق المبيعات خلال دقائق بأفضل سعر.',
+        sendQuoteBtn: 'إرسال طلب التسعير'
+      },
+      en: {
+        tagline: 'Truck Freight & Air Cargo Logistics Solutions',
+        quoteBtn: 'Get a Quote',
+        heroBadge: '🚛 Heavy Truck Freight • ✈️ Fast & Secure Air Cargo',
+        heroTitle: 'Integrated Logistics Connecting Your Business to the World',
+        heroDesc: 'ARABIAN EXPRESS provides a modern fleet of heavy trucks for regional land freight alongside express air cargo and seamless customs clearance.',
+        trackNow: 'Track Shipment',
+        exploreServices: 'Explore Services',
+        s1Num: '+150', s1Txt: 'Modern Freight Trucks',
+        s2Num: '+45', s2Txt: 'Global Air Destinations',
+        s3Num: '99.4%', s3Txt: 'On-Time Delivery Rate',
+        s4Num: '24/7', s4Txt: 'Live Tracking & Support',
+        trackTitle: 'Live Shipment Tracking',
+        trackDesc: 'Enter your tracking number to view real-time status (e.g., AE-1001).',
+        trackBtn: 'Track Now',
+        calcTitle: 'Instant Freight Calculator',
+        calcDesc: 'Estimate shipping cost and transit time for truck or air cargo.',
+        optLand: '🚛 Truck Land Freight ($1.5 / kg)',
+        optAir: '✈️ Express Air Cargo ($4.8 / kg)',
+        calcBtn: 'Calculate Cost',
+        servicesTitle: 'Our Core Logistics Services',
+        srv1T: 'Truck Land Freight',
+        srv1D: 'Heavy trailers and refrigerated trucks equipped with live GPS tracking for safe regional transport.',
+        srv2T: 'Air Cargo Express',
+        srv2D: 'Priority air freight for urgent commercial goods, medical supplies, and equipment worldwide.',
+        srv3T: 'Customs Clearance',
+        srv3D: 'Dedicated customs experts handling all border and airport documentation swiftly.',
+        srv4T: 'Warehousing & Distribution',
+        srv4D: 'Secured warehouses with smart inventory management for timely distribution.',
+        quoteTitle: 'Request a Freight Quote',
+        quoteDesc: 'Share your shipment route and our logistics team will contact you shortly.',
+        sendQuoteBtn: 'Submit Quote Request'
+      }
+    };
+
+    function toggleLang() {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = lang === 'ar' ? 'English' : 'العربية';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[lang][key]) el.textContent = dict[lang][key];
+      });
+    }
+
+    function trackShipment() {
+      const code = document.getElementById('trackInput').value.trim().toUpperCase() || 'AE-1001';
+      const box = document.getElementById('trackResult');
+      box.style.display = 'block';
+      box.innerHTML = lang === 'ar'
+        ? `✅ <strong>الشحنة (${code}):</strong> في الطريق حالياً — تم اجتياز نقطة الفحص الجمركي بنجاح والوصول المتوقع خلال <strong>24 ساعة</strong>.`
+        : `✅ <strong>Shipment (${code}):</strong> In Transit — Customs cleared successfully. Estimated arrival within <strong>24 hours</strong>.`;
+    }
+
+    function calcShipping() {
+      const type = document.getElementById('shipType').value;
+      const weight = parseFloat(document.getElementById('shipWeight').value);
+      const box = document.getElementById('calcResult');
+      if (!weight || weight <= 0) {
+        box.style.display = 'block';
+        box.textContent = lang === 'ar' ? '⚠️ يرجى إدخال وزن الشحنة بالكيلوجرام.' : '⚠️ Please enter a valid weight in kg.';
+        return;
+      }
+      const rate = type === 'land' ? 1.5 : 4.8;
+      const total = (weight * rate).toFixed(2);
+      const days = type === 'land' ? (lang === 'ar' ? '3 - 5 أيام' : '3 - 5 Days') : (lang === 'ar' ? '24 - 48 ساعة' : '24 - 48 Hours');
+      box.style.display = 'block';
+      box.innerHTML = lang === 'ar'
+        ? `💰 <strong>التكلفة التقديرية:</strong> $${total} دولار<br>⏱️ <strong>مدة الوصول المتوقعة:</strong> ${days}`
+        : `💰 <strong>Estimated Cost:</strong> $${total} USD<br>⏱️ <strong>Estimated Transit:</strong> ${days}`;
+    }
+
+    function sendQuote() {
+      const name = document.getElementById('qName').value.trim();
+      const phone = document.getElementById('qPhone').value.trim();
+      const route = document.getElementById('qRoute').value.trim();
+      const box = document.getElementById('quoteResult');
+      if (!name || !phone) {
+        box.style.display = 'block';
+        box.textContent = lang === 'ar' ? '⚠️ يرجى إدخال الاسم ورقم التواصل.' : '⚠️ Please enter your name and phone number.';
+        return;
+      }
+      box.style.display = 'block';
+      box.innerHTML = lang === 'ar'
+        ? `✅ شكراً لك يا <strong>${name}</strong>! تم استلام طلب تسعير الشحنة (${route || 'شحن عام'}) وسيتواصل معك فريق ARABIAN EXPRESS قريباً.`
+        : `✅ Thank you <strong>${name}</strong>! Your freight quote request (${route || 'General Cargo'}) has been received.`;
+    }
+  </script>
+</body>
+</html>
