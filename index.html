@@ -366,14 +366,23 @@
   </svg>
 </div>
 <style>
+  body {
+    background-color: #000000 !important;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.12) 0%, transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.08) 0%, transparent 45%) !important;
+  }
   header, main, footer { position: relative; z-index: 1; }
   .hero, .card, .service-card, .stat-box {
-    background: rgba(16, 25, 45, 0.50) !important;
+    background: rgba(10, 10, 10, 0.55) !important;
     backdrop-filter: blur(8px) !important;
     -webkit-backdrop-filter: blur(8px) !important;
   }
   header, footer {
-    background: rgba(7, 13, 25, 0.72) !important;
+    background: rgba(0, 0, 0, 0.80) !important;
+  }
+  input, select, textarea {
+    background: rgba(5, 5, 5, 0.85) !important;
   }
 </style>
 </body>
